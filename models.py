@@ -3,9 +3,12 @@
 # each class is one table, and each line inside it is a column.
 
 from flask_sqlalchemy import SQLAlchemy
+from flask_login import UserMixin
+from werkzeug.security import generate_password_hash, check_password_hash
 
 # db is the connection to the database - every table uses it
 db = SQLAlchemy()
+
 
 # skills table - the list of skills people can pick from (e.g. Python, AWS)
 class Skill(db.Model):
@@ -18,12 +21,13 @@ class Skill(db.Model):
     # what group the skill belongs to, e.g. "Cloud" or "Development"
     category = db.Column(db.String(40))
 
+
 # user table - one row for each employee who signs up
 class User(UserMixin, db.Model):
-    # each user get their own number
-    id - db.Column(db.Integer, primary_key=True)
+    # each user gets their own number
+    id = db.Column(db.Integer, primary_key=True)
 
-    #nullable=False means this field can't be left empty
+    # nullable=False means this field can't be left empty
     full_name = db.Column(db.String(100), nullable=False)
 
     # unique=True stops two people signing up with the same email
@@ -35,4 +39,13 @@ class User(UserMixin, db.Model):
     job_title = db.Column(db.String(100), nullable=False)
     department = db.Column(db.String(60), nullable=False)
 
-    # everyone starts as an "employee" - admisn are set separetely
+    # everyone starts as an "employee" - admins are set separately
+    role = db.Column(db.String(20), default="employee")
+
+    def set_password(self, password):
+        # scramble the password before saving it
+        self.password_hash = generate_password_hash(password)
+
+    def check_password(self, password):
+        # compare a typed password with the scrambled one - gives True or False
+        return check_password_hash(self.password_hash, password)
