@@ -17,3 +17,22 @@ class Skill(db.Model):
 
     # what group the skill belongs to, e.g. "Cloud" or "Development"
     category = db.Column(db.String(40))
+
+# user table - one row for each employee who signs up
+class User(UserMixin, db.Model):
+    # each user get their own number
+    id - db.Column(db.Integer, primary_key=True)
+
+    #nullable=False means this field can't be left empty
+    full_name = db.Column(db.String(100), nullable=False)
+
+    # unique=True stops two people signing up with the same email
+    email = db.Column(db.String(120), unique=True, nullable=False)
+
+    # the password is stored scrambled (hashed), never as the real password
+    password_hash = db.Column(db.String(255), nullable=False)
+
+    job_title = db.Column(db.String(100), nullable=False)
+    department = db.Column(db.String(60), nullable=False)
+
+    # everyone starts as an "employee" - admisn are set separetely
