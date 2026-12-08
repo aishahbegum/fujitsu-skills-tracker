@@ -1,8 +1,26 @@
+# app.py
+# this is the main file that starts the website
+
 from flask import Flask
+
+from models import db
 
 app = Flask(__name__)
 
+# secret key keeps logins secure
+app.config["SECRET_KEY"] = "dev-only-change-me"
 
+# tell Flask where the database file is - SQLite keeps it all in one file
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///skilltrack.db"
+
+# connect the database to the app
+db.init_app(app)
+
+# create any tables that don't exist yet
+with app.app_context():
+    db.create_all()
+
+# home page
 @app.route("/")
 def home():
     return "Fujitsu Skills Tracker"
