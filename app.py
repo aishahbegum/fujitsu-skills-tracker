@@ -1,7 +1,7 @@
 # app.py
 # this is the main file that starts the website
 
-from flask import Flask
+from flask import Flask, render_template
 
 from models import db
 
@@ -23,7 +23,7 @@ with app.app_context():
 # home page
 @app.route("/")
 def home():
-    return "Fujitsu Skills Tracker"
+    return render_template("home.html")
 
 
 if __name__ == "__main__":

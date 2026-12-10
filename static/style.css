@@ -1,0 +1,14 @@
+/* Fujitsu red, used for the navigation bar and buttons */
+.bg-brand {
+    background-color: #c8102e;
+}
+
+.btn-brand {
+    background-color: #c8102e;
+    color: white;
+}
+
+.btn-brand:hover {
+    background-color: #9b0c23;
+    color: white;
+}
