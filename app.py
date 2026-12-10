@@ -5,6 +5,8 @@ from flask import Flask, render_template
 
 from models import db
 
+from forms import RegistrationForm
+
 app = Flask(__name__)
 
 # secret key keeps logins secure
@@ -25,6 +27,17 @@ with app.app_context():
 def home():
     return render_template("home.html")
 
+# register page - shows the sign-up form and checks it when submitted
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    form = RegistrationForm()
+
+    # validate_on_submit() is True only when the form was sent AND passed every rule
+    if form.validate_on_submit():
+        return "Form is valid! (saving to the database comes next step)"
+
+    # first visit, or the form had errors - show the page again with the messages
+    return render_template("register.html", form=form)
 
 if __name__ == "__main__":
     app.run(debug=True)
